@@ -883,6 +883,18 @@ camel v 3.5.0 oct 2020
             </choice>
         </route>
 
+        <route id="testHueScene" autoStartup="false" startupOrder="9003">
+            <from uri="quartz://groep/timer9003?cron=0/10+*+*+*+*+?"/>
+            <setHeader name="OHItem">
+                <constant>nameOfHueSceneWoonkamerHalfAan</constant>
+            </setHeader>
+            <!-- Naam van de scene in body -->
+            <setBody>
+                <constant>Woondeel aan</constant>
+            </setBody>
+            <to uri="direct:setOHItem"/>
+        </route>
+
 
         <!-- Display temp hum pressure on lcd display -->
         <route id="displayF1_nw_time">
