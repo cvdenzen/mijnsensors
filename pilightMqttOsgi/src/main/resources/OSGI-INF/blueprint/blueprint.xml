@@ -354,16 +354,9 @@ camel v 3.5.0 oct 2020
             <setHeader name="OHItem">
                 <groovy>"Light_GF_Huiskamer_LampGroteKast_Toggle,Light_GF_Huiskamer_LampLadenkastje_Toggle,"
                     .concat("Light_GF_Huiskamer_Achterdeur_Schemerlamp_Toggle,")
+                    .concat("Light_GF_Huiskamer_Achter_Rotan_Filament_Toggle,")
                     .concat("Light_GF_Huiskamer_Kerstboom")
                 </groovy>
-            </setHeader>
-            <setBody>
-                <constant>ON</constant>
-            </setBody>
-            <to uri="direct:setOHItem"/>
-            <!-- special case (but not anymore) because previous three bulbs were Dimm (but now also Toggle) -->
-            <setHeader name="OHItem">
-                <constant>Light_GF_Huiskamer_Achter_Staandelamp</constant>
             </setHeader>
             <setBody>
                 <constant>ON</constant>
@@ -384,7 +377,7 @@ camel v 3.5.0 oct 2020
             <setHeader name="OHItem">
                 <groovy>"Light_GF_Huiskamer_LampGroteKast_Toggle,Light_GF_Huiskamer_LampLadenkastje_Toggle,"
                     .concat("Light_GF_Huiskamer_Kerstboom,")
-                    .concat("Light_GF_Huiskamer_Achter_Staandelamp")
+                    .concat("Light_GF_Huiskamer_Achter_Rotan_Filament_Toggle")
                 </groovy>
             </setHeader>
             <setBody>
@@ -1336,7 +1329,6 @@ camel v 3.5.0 oct 2020
         <property name="value" value="31"/>
     </bean>
     <bean id="Light_GF_Huiskamer_Achterdeur_Schemerlamp_Dimm" class="nl.vandenzen.iot.util.MutableFloat"/>
-    <bean id="Light_GF_Huiskamer_Achter_Staandelamp" class="nl.vandenzen.iot.util.MutableBoolean"/>
     <bean id="GF_Passenger_minutes" class="nl.vandenzen.iot.util.MutableLong">
         <property name="value" value="1"/>
     </bean>

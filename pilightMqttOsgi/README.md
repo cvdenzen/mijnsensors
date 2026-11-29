@@ -1,8 +1,12 @@
 
 This files describes the actions to take for the separate karaf instance, NOT for the openhab instance.
+rpi4a.home (july 2026)
+https://www.raspberrypi.com/news/raspberry-pi-bullseye-update-april-2022/
+Veel gedoe met imager, password, ssh, /etc/ssh/sshd_config empty password enabled (!?*$)
+
 
 # rpiX: chmod g+w /usr/share/karaf/deploy
-scp ~/IdeaProjects/mijnsensors_github/pilightMqttOsgi/src/main/resources/nl/vandenzen/iot/pilightmqttosgi.properties pi@rpi3.home:/usr/share/karaf/etc/
+scp ~/IdeaProjects/mijnsensors_github/pilightMqttOsgi/src/main/resources/nl/vandenzen/iot/pilightmqttosgi.properties pi@rpi4.home:/usr/share/karaf/etc/
 # deprecated, needed if deploy is not writable by user pi: cp ~/gitrepos/mijnsensors/pilightMqttOsgi/ pi@rpi2:/usr/share/apache-karaf/deploy
 # On raspberry:
 #sudo -s -E -u openhab
@@ -11,9 +15,6 @@ scp ~/IdeaProjects/mijnsensors_github/pilightMqttOsgi/src/main/resources/nl/vand
 Camel custom setting file (for pilight server ip address, pilight port and other settings): karaf home etc/pilightmqttosgi.properties:
 # this property file should exist in a camel property file path, e.g. karaf/etc
 
-Connect to openhab system (raspberry):
-Terminal, ssh pi@192.168.2.3 (ssh pi@rpi3) (of pi@168.2.18 27 jan 2020 ethernetkabel)
-
 openhab@raspberrypi:/home/pi/gitrepos/etc_openhab2$ gpio readall
 
 bin/client to connect to running karaf. User is karaf, password ?????
@@ -21,7 +22,7 @@ bin/client to connect to running karaf. User is karaf, password ?????
 sudo systemctl enable /usr/share/karaf/bin/contrib/karaf.service
 And then client, repo-add etc (see sowewhere else in this README.md).
 ====================================================================================================================
-Install Raspberry PI OS (previously called Raspbian) (oct 2020)
+Install Raspberry PI OS (previously called Raspbian) jul 2026: lite 6.18, trixie 13 (oct 2020) bookworm linux 12
 
 rpi:
 sudo apt-get update
@@ -145,10 +146,10 @@ sudo systemctl stop openhab
 Download karaf jar, normal user, in ~/downloads
 export KARAF_VERSION=4.4.11;wget https://downloads.apache.org/karaf/$KARAF_VERSION/apache-karaf-$KARAF_VERSION.tar.gz
 Untar in /usr/share/apache-karaf-x.y.z:
-in /usr/share: sudo tar -xzf ~/downloads/apache-karaf-4.4.7.tar.gz
-Make a symlink: sudo rm karaf; sudo ln -s apache-karaf-$KARAF_VERSION karaf
+cd /usr/share; sudo tar -xzf ~/downloads/apache-karaf-${KARAF_VERSION}.tar.gz
+Make a symlink: sudo rm karaf; sudo ln -s apache-karaf-${KARAF_VERSION} karaf
 sudo chown karaf:karaf karaf
-sudo chown -R karaf:karaf apache-karaf-$KARAF_VERSION
+sudo chown -R karaf:karaf apache-karaf-${KARAF_VERSION}
 sudo chmod g+w /usr/share/karaf/etc /usr/share/karaf/data /usr/share/karaf/data/* /usr/share/apache-karaf-$KARAF_VERSION
 sudo chmod g+w /usr/share/karaf/deploy (niet nodig?)
 
